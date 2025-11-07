@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Audio Deepfake Detector</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+  {% include 'header.html' %}
+
+  <header>
+    <h1>Audio Deepfake Detector</h1>
+    <a href="/">🏠 Home</a>
+  </header>
+
+  <main>
+    <form id="audioForm" enctype="multipart/form-data">
+      <input type="file" id="audioFile" name="file" accept="audio/*" required>
+      <button type="submit">Analyze Audio</button>
+    </form>
+
+    <div id="result"></div>
+    <audio id="preview" controls style="margin-top:20px;display:none;"></audio>
+  </main>
+
+  <script>
+    const form = document.getElementById('audioForm');
+    const resultDiv = document.getElementById('result');
+    const preview = document.getElementById('preview');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const file = document.getElementById('audioFile').files[0];
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = 'block';
+
+      const formData = new FormData();
+      formData.append('file', file);
+
+      resultDiv.innerText = "Analyzing...";
+      const res = await fetch('/api/analyze/', { method: 'POST', body: formData });
+      const data = await res.json();
+      resultDiv.innerHTML = `<h3>Result: ${data.result}</h3>`;
+    });
+  </script>
+  <script src="{% static 'js/app.js' %}"></script>
+{% include 'footer.html' %}
+
+</body>
+</html>

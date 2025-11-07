@@ -1,0 +1,32 @@
+{% load static %}
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-brand">
+      <img src="{% static 'assets/logo.png' %}" alt="AI Detector Logo" class="footer-logo">
+      <h3>AI Deepfake Detector</h3>
+      <p>Detect fake images, videos, and audio with advanced AI technology.</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="/">🏠 Home</a></li>
+        <li><a href="{% url 'image_detector' %}">🖼️ Image</a></li>
+        <li><a href="{% url 'video_detector' %}">🎥 Video</a></li>
+        <li><a href="{% url 'audio_detector' %}">🎧 Audio</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>📧 support@deepfakedetector.ai</p>
+      <p>📍 India</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© {{ now|date:"Y" }} AI Deepfake Detector. All rights reserved.</p>
+  </div>
+</footer>

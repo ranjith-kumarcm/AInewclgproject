@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Video Deepfake Detector</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+  {% include 'header.html' %}
+
+  <header>
+    <h1>Video Deepfake Detector</h1>
+    <a href="/">🏠 Home</a>
+  </header>
+
+  <main>
+    <form id="videoForm" enctype="multipart/form-data">
+      <input type="file" id="videoFile" name="file" accept="video/*" required>
+      <button type="submit">Analyze Video</button>
+    </form>
+
+    <div id="result"></div>
+    <video id="preview" controls style="max-width:400px;margin-top:20px;display:none;"></video>
+  </main>
+
+  <script>
+    const form = document.getElementById('videoForm');
+    const resultDiv = document.getElementById('result');
+    const preview = document.getElementById('preview');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const file = document.getElementById('videoFile').files[0];
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = 'block';
+
+      const formData = new FormData();
+      formData.append('file', file);
+
+      resultDiv.innerText = "Analyzing...";
+      const res = await fetch('/api/analyze/', { method: 'POST', body: formData });
+      const data = await res.json();
+      resultDiv.innerHTML = `<h3>Result: ${data.result}</h3>`;
+    });
+  </script>
+  <script src="{% static 'js/app.js' %}"></script>
+{% include 'footer.html' %}
+
+</body>
+</html>

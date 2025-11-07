@@ -1,0 +1,357 @@
+/* === GLOBAL STYLES === */
+:root {
+  --primary-color: #007bff; /* Tech Blue */
+  --dark-color: #2c3e50;    /* Dark Slate */
+  --light-color: #f4f4f4;   /* Light Gray Background */
+  --white-color: #ffffff;
+  --success-color: #28a745; /* Green for "Real" */
+  --danger-color: #dc3545;  /* Red for "Fake" */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+
+/* --- Sticky Footer Layout --- */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* This makes your main content push the footer down */
+main {
+  flex: 1;
+}
+
+
+
+
+
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  background-color: var(--light-color);
+  color: #333;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  overflow: hidden;
+  padding: 0 2rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+h2 {
+  font-size: 2rem;
+  color: var(--primary-color);
+  text-align: center;
+}
+
+img {
+  width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: var(--primary-color);
+}
+
+/* === HEADER & NAVIGATION === */
+.navbar {
+  background: var(--dark-color);
+  color: var(--white-color);
+  padding: 1rem 0;
+  border-bottom: 3px solid var(--primary-color);
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--white-color);
+}
+
+.navbar .logo i {
+  color: var(--primary-color);
+  margin-right: 0.5rem;
+}
+
+.navbar nav ul {
+  list-style: none;
+  display: flex;
+}
+
+.navbar nav li {
+  margin-left: 1.5rem;
+}
+
+.navbar nav a {
+  color: var(--white-color);
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.navbar nav a:hover {
+  color: var(--primary-color);
+}
+
+/* === HERO SECTION (Main Title) === */
+.hero {
+  background: var(--dark-color);
+  color: var(--white-color);
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.5rem;
+  color: #ccc;
+}
+
+/* === CONTENT SECTIONS === */
+.content-section {
+  padding: 3rem 0;
+}
+
+.content-section p {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+/* === DETECTOR INTERFACE === */
+.detector-box {
+  background: var(--white-color);
+  border-radius: 10px;
+  border: 3px dashed #ccc;
+  padding: 2.5rem;
+  text-align: center;
+  max-width: 700px;
+  margin: 2rem auto;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.detector-box:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.detector-box p {
+  font-size: 1.2rem;
+  color: #777;
+  margin-bottom: 1.5rem;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--primary-color);
+  color: var(--white-color);
+  padding: 0.8rem 1.8rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover {
+  background: #0056b3; /* Darker blue */
+  transform: translateY(-2px);
+}
+
+/* === RESULTS AREA === */
+.results-area {
+  margin-top: 2rem;
+}
+
+.result-box {
+  padding: 1.5rem;
+  margin: 1.5rem auto;
+  border-radius: 8px;
+  border-left: 6px solid;
+  max-width: 700px;
+}
+
+.result-box h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+}
+
+/* Style for a "FAKE" result */
+.result-fake {
+  background: #fdeeee;
+  border-color: var(--danger-color);
+  color: #a94442;
+}
+.result-fake h3 {
+  color: var(--danger-color);
+}
+
+/* Style for a "REAL" result */
+.result-real {
+  background: #eefdef;
+  border-color: var(--success-color);
+  color: #3d7c3d;
+}
+.result-real h3 {
+  color: var(--success-color);
+}
+
+/* === FOOTER === */
+.footer {
+  background: var(--dark-color);
+  color: #aaa;
+  text-align: center;
+  padding: 2rem 0;
+  margin-top: 3rem;
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 768px) {
+  .navbar .container {
+    flex-direction: column;
+  }
+
+  .navbar .logo {
+    margin-bottom: 1rem;
+  }
+
+  .navbar nav ul {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .navbar nav li {
+    margin: 0.7rem 0;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+  .hero p {
+    font-size: 1.2rem;
+  }
+
+  .detector-box {
+    padding: 1.5rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   FOOTER STYLES
+   ========================================================= */
+.footer {
+  background: linear-gradient(90deg, #0a0f1c, #111b2e);
+  color: #e8eefc;
+  padding: 40px 20px 15px;
+  margin-top: 60px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 30px;
+  text-align: left;
+}
+
+.footer-brand {
+  max-width: 300px;
+}
+
+.footer-logo {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+}
+
+.footer h3, .footer h4 {
+  color: #2db7ff;
+  margin-bottom: 8px;
+}
+
+.footer p {
+  color: #b8c2d9;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 6px;
+}
+
+.footer-links ul li a {
+  color: #cdd5e6;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links ul li a:hover {
+  color: #2db7ff;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 18px;
+  margin-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+  color: #98a1b7;
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}

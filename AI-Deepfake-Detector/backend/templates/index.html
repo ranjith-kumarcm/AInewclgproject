@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Powered Deepfake Detection</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    />
+  </head>
+  <body>    
+{% include 'header.html' %}
+
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h1>AI Powered Deepfake Detection</h1>
+          <p>Upload a video or image to analyze its authenticity.</p>
+        </div>
+      </section>
+
+      <section id="detector" class="content-section">
+        <div class="container">
+          <h2>Try the Detector</h2>
+          <div class="detector-box">
+            <p>Drag & drop your file here or click to browse</p>
+            <input type="file" id="file-upload" style="display: none" />
+            <label for="file-upload" class="btn">
+              <i class="fas fa-upload"></i> Upload File
+            </label>
+          </div>
+
+          <div class="results-area">
+            <div class="result-box result-fake">
+              <h3>Result: FAKE (92% Confidence)</h3>
+              <p>
+                Our analysis indicates a high probability of digital
+                manipulation consistent with deepfake technology.
+              </p>
+            </div>
+
+            <div class="result-box result-real">
+              <h3>Result: REAL (98% Confidence)</h3>
+              <p>
+                This file appears to be authentic with no significant signs of
+                manipulation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="content-section">
+        <div class="container">
+          <h2>About Our Technology</h2>
+          <p>
+            Our project utilizes advanced convolutional neural networks (CNNs)
+            and recurrent neural networks (RNNs) to analyze video frames for
+            subtle inconsistencies. We look for artifacts in eye movement, facial
+            expressions, and lighting that are common in AI-generated media.
+          </p>
+          <p>
+            This system is built to provide a first line of defense against
+            misinformation campaigns and digital fraud.
+          </p>
+        </div>
+      </section>
+    </main>
+
+{% include 'footer.html' %}
+
+  </body>
+</html>

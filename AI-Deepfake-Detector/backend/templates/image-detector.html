@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Deepfake Detector</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+  {% include 'header.html' %}
+
+
+  <main>
+    <form id="imageForm" enctype="multipart/form-data">
+      <input type="file" id="imageFile" name="file" accept="image/*" required>
+      <button type="submit">Analyze Image</button>
+    </form>
+
+    <div id="result"></div>
+    <img id="preview" style="max-width:400px;margin-top:20px;display:none;" />
+  </main>
+
+  <script>
+    const form = document.getElementById('imageForm');
+    const resultDiv = document.getElementById('result');
+    const preview = document.getElementById('preview');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById('imageFile');
+      const file = fileInput.files[0];
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = 'block';
+
+      const formData = new FormData();
+      formData.append('file', file);
+
+      resultDiv.innerText = "Analyzing...";
+      const res = await fetch('/api/analyze/', {
+        method: 'POST',
+        body: formData
+      });
+
+      const data = await res.json();
+      resultDiv.innerHTML = `<h3>Result: ${data.result}</h3>`;
+    });
+  </script>
+  <script src="{% static 'js/app.js' %}"></script>
+{% include 'footer.html' %}
+
+</body>
+</html>

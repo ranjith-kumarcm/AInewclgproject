@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Deepfake Detector</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+
+
+
+<header class="navbar">
+      <div class="container">
+        <a href="#">
+          <img src="{% static 'assets/logo.png' %}" alt="Project Logo" class="logo">
+          <i class="fas fa-shield-alt"></i> <h1>AI Deepfake Detector</h1>  </a>
+
+          <nav class="navbar">
+            <ul>
+    <li><a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">🏠 Home</a></li>
+    <li><a href="{% url 'image_detector' %}" class="nav-link {% if '/image' in request.path %}active{% endif %}">🖼️ Image</a></li>
+    <li><a href="{% url 'video_detector' %}" class="nav-link {% if '/video' in request.path %}active{% endif %}">🎥 Video</a></li>
+   <li><a href="{% url 'audio_detector' %}" class="nav-link {% if '/audio' in request.path %}active{% endif %}">🎧 Audio</a></li> 
+            <li><a href="#detector">Detector</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
