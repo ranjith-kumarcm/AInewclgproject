@@ -1,32 +1,57 @@
 {% load static %}
-<footer class="footer">
-  <div class="footer-container">
-
-    <div class="footer-brand">
-      <img src="{% static 'assets/logo.png' %}" alt="AI Detector Logo" class="footer-logo">
-      <h3>AI Deepfake Detector</h3>
-      <p>Detect fake images, videos, and audio with advanced AI technology.</p>
+<footer>
+  <div class="container">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; margin-bottom: 2rem;">
+      <div>
+        <h3 style="color: var(--primary-color); margin-bottom: 1rem;">
+          <i class="fas fa-shield-alt"></i> AI Deepfake Detector
+        </h3>
+        <p style="color: var(--text-secondary);">
+          Advanced CNN-RNN technology for detecting manipulated and AI-generated media.
+        </p>
+      </div>
+      
+      <div>
+        <h4 style="color: var(--text-primary); margin-bottom: 1rem;">Quick Links</h4>
+        <ul style="list-style: none; padding: 0;">
+          <li style="margin-bottom: 0.5rem;">
+            <a href="/" style="color: var(--text-secondary); text-decoration: none;">
+              <i class="fas fa-home"></i> Home
+            </a>
+          </li>
+          <li style="margin-bottom: 0.5rem;">
+            <a href="{% url 'image_detector' %}" style="color: var(--text-secondary); text-decoration: none;">
+              <i class="fas fa-image"></i> Image Detector
+            </a>
+          </li>
+          <li style="margin-bottom: 0.5rem;">
+            <a href="{% url 'video_detector' %}" style="color: var(--text-secondary); text-decoration: none;">
+              <i class="fas fa-video"></i> Video Detector
+            </a>
+          </li>
+          <li style="margin-bottom: 0.5rem;">
+            <a href="{% url 'audio_detector' %}" style="color: var(--text-secondary); text-decoration: none;">
+              <i class="fas fa-microphone"></i> Audio Detector
+            </a>
+          </li>
+        </ul>
+      </div>
+      
+      <div>
+        <h4 style="color: var(--text-primary); margin-bottom: 1rem;">Technology</h4>
+        <ul style="list-style: none; padding: 0; color: var(--text-secondary);">
+          <li style="margin-bottom: 0.5rem;"><i class="fas fa-check"></i> CNN Architecture</li>
+          <li style="margin-bottom: 0.5rem;"><i class="fas fa-check"></i> RNN/LSTM Analysis</li>
+          <li style="margin-bottom: 0.5rem;"><i class="fas fa-check"></i> Deep Learning</li>
+          <li style="margin-bottom: 0.5rem;"><i class="fas fa-check"></i> Real-time Detection</li>
+        </ul>
+      </div>
     </div>
-
-    <div class="footer-links">
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a href="/">🏠 Home</a></li>
-        <li><a href="{% url 'image_detector' %}">🖼️ Image</a></li>
-        <li><a href="{% url 'video_detector' %}">🎥 Video</a></li>
-        <li><a href="{% url 'audio_detector' %}">🎧 Audio</a></li>
-      </ul>
+    
+    <div style="border-top: 1px solid var(--border-color); padding-top: 2rem; text-align: center;">
+      <p style="color: var(--text-secondary);">
+        © 2024 AI Deepfake Detector. Powered by CNN-RNN Technology.
+      </p>
     </div>
-
-    <div class="footer-contact">
-      <h4>Contact</h4>
-      <p>📧 support@deepfakedetector.ai</p>
-      <p>📍 India</p>
-    </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    <p>© {{ now|date:"Y" }} AI Deepfake Detector. All rights reserved.</p>
   </div>
 </footer>

@@ -3,50 +3,299 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Image Deepfake Detector</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Deepfake Detector - AI Powered Analysis</title>
   <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
 </head>
 <body>
   {% include 'header.html' %}
 
-
   <main>
-    <form id="imageForm" enctype="multipart/form-data">
-      <input type="file" id="imageFile" name="file" accept="image/*" required>
-      <button type="submit">Analyze Image</button>
-    </form>
+    <section class="hero">
+      <div class="container">
+        <h1>Image Deepfake Detector</h1>
+        <p>Upload an image to analyze its authenticity using our advanced CNN-RNN AI model</p>
+      </div>
+    </section>
 
-    <div id="result"></div>
-    <img id="preview" style="max-width:400px;margin-top:20px;display:none;" />
+    <section class="content-section">
+      <div class="container">
+        <form id="imageForm" enctype="multipart/form-data">
+          <h3 style="margin-bottom: 1.5rem; text-align: center;">
+            <i class="fas fa-cloud-upload-alt"></i> Upload Image for Analysis
+          </h3>
+          <input type="file" id="imageFile" name="file" accept="image/*" required>
+          <button type="submit" id="submitBtn">
+            <i class="fas fa-brain"></i> Analyze with AI
+          </button>
+        </form>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading">
+          <div class="spinner"></div>
+          <p>Analyzing image with CNN-RNN model...</p>
+        </div>
+
+        <!-- Results Area -->
+        <div id="resultsArea" class="results-area">
+          <div id="resultBox" class="result-box">
+            <h3 id="resultTitle">
+              <i class="fas fa-check-circle"></i>
+              <span id="resultText">Result: REAL</span>
+              <span id="riskBadge" class="risk-badge low">LOW RISK</span>
+            </h3>
+            
+            <div class="confidence-meter">
+              <h4>Confidence Level</h4>
+              <div class="meter-bar">
+                <div id="meterFill" class="meter-fill" style="width: 0%;">
+                  <span id="confidenceText">0%</span>
+                </div>
+              </div>
+            </div>
+
+            <p id="resultDescription">Analysis complete. See details below.</p>
+
+            <div class="analysis-details">
+              <h4><i class="fas fa-microscope"></i> Analysis Details</h4>
+              <ul id="featuresList">
+                <li>CNN Feature Extraction</li>
+                <li>LSTM Temporal Analysis</li>
+                <li>Texture Pattern Recognition</li>
+                <li>Frequency Domain Analysis</li>
+                <li>Edge Artifact Detection</li>
+              </ul>
+            </div>
+
+            <div class="analysis-details" id="artifactsSection" style="display: none;">
+              <h4><i class="fas fa-exclamation-triangle"></i> Artifacts Detected</h4>
+              <ul id="artifactsList"></ul>
+            </div>
+
+            <div class="analysis-details">
+              <h4><i class="fas fa-chart-line"></i> Technical Metrics</h4>
+              <ul id="metricsList">
+                <li>Loading metrics...</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Image Comparison -->
+          <div class="image-comparison">
+            <div>
+              <img id="originalImage" src="" alt="Original Image">
+              <div class="image-label">Original Image</div>
+            </div>
+            <div>
+              <img id="heatmapImage" src="" alt="Analysis Heatmap">
+              <div class="image-label">Artifact Heatmap</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <h2>How It Works</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <i class="fas fa-brain"></i>
+            <h3>CNN Analysis</h3>
+            <p>Convolutional Neural Networks extract spatial features and detect visual anomalies in the image.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-project-diagram"></i>
+            <h3>RNN Processing</h3>
+            <p>Recurrent Neural Networks (LSTM) analyze sequential patterns and temporal inconsistencies.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-search"></i>
+            <h3>Artifact Detection</h3>
+            <p>Advanced algorithms identify manipulation artifacts, texture anomalies, and frequency patterns.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>High Accuracy</h3>
+            <p>Our hybrid model achieves high accuracy in detecting AI-generated and manipulated images.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  {% include 'footer.html' %}
 
   <script>
     const form = document.getElementById('imageForm');
-    const resultDiv = document.getElementById('result');
-    const preview = document.getElementById('preview');
+    const fileInput = document.getElementById('imageFile');
+    const submitBtn = document.getElementById('submitBtn');
+    const loading = document.getElementById('loading');
+    const resultsArea = document.getElementById('resultsArea');
+    const resultBox = document.getElementById('resultBox');
+    const resultTitle = document.getElementById('resultTitle');
+    const resultText = document.getElementById('resultText');
+    const riskBadge = document.getElementById('riskBadge');
+    const resultDescription = document.getElementById('resultDescription');
+    const meterFill = document.getElementById('meterFill');
+    const confidenceText = document.getElementById('confidenceText');
+    const originalImage = document.getElementById('originalImage');
+    const heatmapImage = document.getElementById('heatmapImage');
+    const featuresList = document.getElementById('featuresList');
+    const metricsList = document.getElementById('metricsList');
+    const artifactsSection = document.getElementById('artifactsSection');
+    const artifactsList = document.getElementById('artifactsList');
 
+    // File input change handler
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        const fileName = e.target.files[0].name;
+        console.log('File selected:', fileName);
+      }
+    });
+
+    // Form submission handler
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const fileInput = document.getElementById('imageFile');
+      
       const file = fileInput.files[0];
-      preview.src = URL.createObjectURL(file);
-      preview.style.display = 'block';
+      if (!file) {
+        alert('Please select an image file');
+        return;
+      }
+
+      // Show loading, hide results
+      loading.classList.add('active');
+      resultsArea.classList.remove('active');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
 
       const formData = new FormData();
       formData.append('file', file);
 
-      resultDiv.innerText = "Analyzing...";
-      const res = await fetch('/api/analyze/', {
-        method: 'POST',
-        body: formData
-      });
+      try {
+        const response = await fetch('/api/analyze/', {
+          method: 'POST',
+          body: formData
+        });
 
-      const data = await res.json();
-      resultDiv.innerHTML = `<h3>Result: ${data.result}</h3>`;
+        const data = await response.json();
+
+        if (data.error) {
+          alert('Error: ' + data.error + (data.details ? '\n' + data.details : ''));
+          return;
+        }
+
+        // Display results
+        displayResults(data);
+
+      } catch (error) {
+        console.error('Error:', error);
+        alert('An error occurred while analyzing the image: ' + error.message);
+      } finally {
+        loading.classList.remove('active');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fas fa-brain"></i> Analyze with AI';
+      }
     });
-  </script>
-  <script src="{% static 'js/app.js' %}"></script>
-{% include 'footer.html' %}
 
+    function displayResults(data) {
+      // Show results area
+      resultsArea.classList.add('active');
+
+      // Update result text and styling
+      const isFake = data.prediction === 'FAKE';
+      resultText.textContent = `Result: ${data.prediction}`;
+      
+      // Update result box styling
+      resultBox.className = 'result-box';
+      if (isFake) {
+        resultBox.classList.add('result-fake');
+        resultTitle.innerHTML = `<i class="fas fa-exclamation-circle"></i> <span id="resultText">Result: ${data.prediction}</span>`;
+      } else {
+        resultBox.classList.add('result-real');
+        resultTitle.innerHTML = `<i class="fas fa-check-circle"></i> <span id="resultText">Result: ${data.prediction}</span>`;
+      }
+
+      // Update risk badge
+      const riskLevel = data.risk_level.toLowerCase();
+      riskBadge.className = `risk-badge ${riskLevel}`;
+      riskBadge.textContent = `${data.risk_level} RISK`;
+      resultTitle.appendChild(riskBadge);
+
+      // Update confidence meter
+      const confidence = data.confidence;
+      setTimeout(() => {
+        meterFill.style.width = confidence + '%';
+        confidenceText.textContent = confidence.toFixed(1) + '%';
+      }, 100);
+
+      // Update description
+      if (isFake) {
+        resultDescription.textContent = `Our AI model detected a ${confidence.toFixed(1)}% probability that this image has been digitally manipulated or generated using deepfake technology. The analysis identified several suspicious patterns and artifacts.`;
+      } else {
+        resultDescription.textContent = `Our AI model determined with ${confidence.toFixed(1)}% confidence that this image appears to be authentic with no significant signs of manipulation or AI generation.`;
+      }
+
+      // Update features list
+      if (data.analysis_details && data.analysis_details.features_analyzed) {
+        featuresList.innerHTML = '';
+        data.analysis_details.features_analyzed.forEach(feature => {
+          const li = document.createElement('li');
+          li.textContent = feature;
+          featuresList.appendChild(li);
+        });
+      }
+
+      // Update metrics
+      if (data.features) {
+        metricsList.innerHTML = '';
+        
+        const textureMetric = document.createElement('li');
+        textureMetric.textContent = `Texture Variance: ${data.features.texture_variance}`;
+        metricsList.appendChild(textureMetric);
+
+        if (data.features.frequency_analysis) {
+          const freqMean = document.createElement('li');
+          freqMean.textContent = `Frequency Mean: ${data.features.frequency_analysis.mean}`;
+          metricsList.appendChild(freqMean);
+
+          const freqStd = document.createElement('li');
+          freqStd.textContent = `Frequency Std Dev: ${data.features.frequency_analysis.std}`;
+          metricsList.appendChild(freqStd);
+        }
+
+        const modelInfo = document.createElement('li');
+        modelInfo.textContent = `Model: ${data.analysis_details.model}`;
+        metricsList.appendChild(modelInfo);
+      }
+
+      // Update artifacts section
+      if (data.artifacts_detected && data.artifacts_detected.length > 0) {
+        artifactsSection.style.display = 'block';
+        artifactsList.innerHTML = '';
+        data.artifacts_detected.forEach(artifact => {
+          const li = document.createElement('li');
+          li.textContent = artifact;
+          li.style.color = 'var(--danger-color)';
+          artifactsList.appendChild(li);
+        });
+      } else {
+        artifactsSection.style.display = 'none';
+      }
+
+      // Update images
+      if (data.file_url) {
+        originalImage.src = data.file_url;
+      }
+      if (data.heatmap_url) {
+        heatmapImage.src = data.heatmap_url;
+      }
+
+      // Scroll to results
+      resultsArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
 </body>
 </html>
